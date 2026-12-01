@@ -1,0 +1,1 @@
+package com.espm.msav03.technical.repository; import com.espm.msav03.technical.model.ChamadoTecnico; import org.springframework.data.jpa.repository.JpaRepository; public interface ChamadoTecnicoRepository extends JpaRepository<ChamadoTecnico,Long>{}

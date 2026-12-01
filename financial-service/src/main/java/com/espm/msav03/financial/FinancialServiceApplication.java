@@ -1,0 +1,1 @@
+package com.espm.msav03.financial; import org.springframework.boot.SpringApplication; import org.springframework.boot.autoconfigure.SpringBootApplication; @SpringBootApplication public class FinancialServiceApplication { public static void main(String[] a){SpringApplication.run(FinancialServiceApplication.class,a);} }

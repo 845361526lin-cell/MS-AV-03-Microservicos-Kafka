@@ -1,0 +1,236 @@
+{
+  "info": {
+    "name": "MS-AV-03 - Microserviços Kafka",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "ticketBase",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "technicalBase",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "financialBase",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "ticketTechnicalId",
+      "value": "1"
+    },
+    {
+      "key": "ticketFinancialId",
+      "value": "2"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Abrir chamado TECNICO",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{ticketBase}}/api/chamados",
+          "host": [
+            "{{ticketBase}}/api/chamados"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomeCliente\": \"Ana Silva\",\n  \"email\": \"ana@email.com\",\n  \"telefone\": \"11999999999\",\n  \"categoria\": \"TECNICO\",\n  \"descricao\": \"Internet sem conexão desde ontem\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const j=pm.response.json(); pm.collectionVariables.set('ticketTechnicalId', j.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Abrir chamado FINANCEIRO",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{ticketBase}}/api/chamados",
+          "host": [
+            "{{ticketBase}}/api/chamados"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomeCliente\": \"Bruno Souza\",\n  \"email\": \"bruno@email.com\",\n  \"telefone\": \"11888888888\",\n  \"categoria\": \"FINANCEIRO\",\n  \"descricao\": \"Pagamento ainda não reconhecido\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const j=pm.response.json(); pm.collectionVariables.set('ticketFinancialId', j.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Listar chamados",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{ticketBase}}/api/chamados",
+          "host": [
+            "{{ticketBase}}/api/chamados"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4 - Histórico técnico",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{ticketBase}}/api/chamados/{{ticketTechnicalId}}/historico",
+          "host": [
+            "{{ticketBase}}/api/chamados/{{ticketTechnicalId}}/historico"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5 - Consultar técnico recebido via Kafka",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{technicalBase}}/api/chamados/tecnico/{{ticketTechnicalId}}",
+          "host": [
+            "{{technicalBase}}/api/chamados/tecnico/{{ticketTechnicalId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6 - Atualizar técnico",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{technicalBase}}/api/chamados/tecnico/{{ticketTechnicalId}}",
+          "host": [
+            "{{technicalBase}}/api/chamados/tecnico/{{ticketTechnicalId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipoConexao\": \"FIBRA\",\n  \"velocidadeContratada\": 500,\n  \"velocidadeInformada\": 30,\n  \"possuiSinal\": true,\n  \"enderecoInstalacao\": \"Rua das Flores, 100\",\n  \"necessitaVisita\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "7 - Listar técnicos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{technicalBase}}/api/chamados/tecnico",
+          "host": [
+            "{{technicalBase}}/api/chamados/tecnico"
+          ]
+        }
+      }
+    },
+    {
+      "name": "8 - Consultar financeiro recebido via Kafka",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{financialBase}}/api/chamados/financeiro/{{ticketFinancialId}}",
+          "host": [
+            "{{financialBase}}/api/chamados/financeiro/{{ticketFinancialId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "9 - Atualizar financeiro",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{financialBase}}/api/chamados/financeiro/{{ticketFinancialId}}",
+          "host": [
+            "{{financialBase}}/api/chamados/financeiro/{{ticketFinancialId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroFatura\": \"FAT-2026-001\",\n  \"valorFatura\": 149.9,\n  \"dataVencimento\": \"2026-11-10\",\n  \"dataPagamento\": \"2026-11-09\",\n  \"formaPagamento\": \"PIX\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "10 - Listar financeiros",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{financialBase}}/api/chamados/financeiro",
+          "host": [
+            "{{financialBase}}/api/chamados/financeiro"
+          ]
+        }
+      }
+    }
+  ]
+}

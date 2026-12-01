@@ -1,0 +1,2 @@
+package com.espm.msav03.technical.exception; import org.springframework.http.ResponseEntity; import org.springframework.web.bind.annotation.*; import java.util.Map;
+@RestControllerAdvice public class GlobalExceptionHandler { @ExceptionHandler(ResourceNotFoundException.class) ResponseEntity<?> nf(ResourceNotFoundException e){return ResponseEntity.status(404).body(Map.of("mensagem",e.getMessage()));} }

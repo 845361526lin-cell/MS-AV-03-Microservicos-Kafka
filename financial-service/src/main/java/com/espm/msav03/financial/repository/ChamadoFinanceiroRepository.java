@@ -1,0 +1,1 @@
+package com.espm.msav03.financial.repository; import com.espm.msav03.financial.model.ChamadoFinanceiro; import org.springframework.data.jpa.repository.JpaRepository; public interface ChamadoFinanceiroRepository extends JpaRepository<ChamadoFinanceiro,Long>{}
